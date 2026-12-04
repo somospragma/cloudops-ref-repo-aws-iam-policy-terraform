@@ -48,8 +48,8 @@ Nombre de la política: `<client>-<project>-<environment>-policy-<service>-<appl
 
 | Nombre | Descripción | Tipo | Por defecto |
 |---|---|---|---|
-| `client` | Cliente (minúsculas y números, máx. 10) | `string` | requerido |
-| `project` | Proyecto (minúsculas y números, máx. 15) | `string` | requerido |
+| `client` | Cliente (minúsculas, números y guiones, sin guion al inicio ni al final, máx. 10) | `string` | requerido |
+| `project` | Proyecto (minúsculas, números y guiones, sin guion al inicio ni al final, máx. 15) | `string` | requerido |
 | `environment` | `dev`, `qa`, `staging`, `pdn`, `prod` | `string` | requerido |
 | `iam_policy_config` | Mapa de políticas (ver campos abajo) | `map(object)` | `{}` |
 
