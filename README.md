@@ -48,8 +48,8 @@ Nombre de la política: `<client>-<project>-<environment>-policy-<service>-<appl
 
 | Nombre | Descripción | Tipo | Por defecto |
 |---|---|---|---|
-| `client` | Cliente (minúsculas y números, máx. 10) | `string` | requerido |
-| `project` | Proyecto (minúsculas y números, máx. 15) | `string` | requerido |
+| `client` | Cliente (minúsculas, números y guiones, sin guion al inicio ni al final, máx. 10) | `string` | requerido |
+| `project` | Proyecto (minúsculas, números y guiones, sin guion al inicio ni al final, máx. 15) | `string` | requerido |
 | `environment` | `dev`, `qa`, `staging`, `pdn`, `prod` | `string` | requerido |
 | `iam_policy_config` | Mapa de políticas (ver campos abajo) | `map(object)` | `{}` |
 
@@ -93,3 +93,4 @@ Campos de `iam_policy_config`: `functionality`, `application`, `service`, `path`
 - **Adjuntos por nombre de rol.** Las claves de `for_each` son estáticas (política y nombre de rol), conocidas en el plan. El rol debe existir antes de aplicar.
 - **Sin administrador por accidente.** Una sentencia Allow con `"*"` en acciones y recursos se rechaza en la validación.
 - **Tamaño.** Una política administrada admite hasta 6144 caracteres. Si se supera, dividir en varias políticas.
+- **Nombres con guion.** `client` y `project` aceptan minúsculas, números y guiones; el guion no puede ir al inicio ni al final, y se admite el guion doble interno. El largo máximo no cambia (10 y 15). Todo valor válido en v1.0.0 sigue siéndolo y produce los mismos nombres. Como los componentes se unen con guion, `client = "a-b"` con `project = "c"` y `client = "a"` con `project = "b-c"` producen el mismo prefijo (`a-b-c`).
