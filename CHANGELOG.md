@@ -1,8 +1,6 @@
 # Changelog
 
 ## [Unreleased]
-
-## [1.1.0]
 ### Changed
 - Las validaciones de `client` y `project` aceptan guiones (por ejemplo `project = "my-project"`), con el mismo juego de caracteres que los módulos hermanos (por ejemplo `cloudops-ref-repo-aws-cloudwatch-alarms-terraform`). La regex acepta guiones internos (incluido el doble, `a--b`) y no admite guion al inicio ni al final; los límites de largo (10 y 15) no cambian.
 

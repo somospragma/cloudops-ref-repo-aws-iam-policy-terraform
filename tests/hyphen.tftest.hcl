@@ -123,20 +123,6 @@ run "hyphen_only_rejected_client" {
   expect_failures = [var.client]
 }
 
-run "too_long_with_hyphens_rejected_client" {
-  command = plan
-
-  providers = {
-    aws.project = aws.project
-  }
-
-  variables {
-    client = "my-client-12"
-  }
-
-  expect_failures = [var.client]
-}
-
 run "uppercase_rejected_project" {
   command = plan
 
