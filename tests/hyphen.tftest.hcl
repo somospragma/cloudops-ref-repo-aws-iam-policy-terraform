@@ -1,4 +1,4 @@
-# Funcionalidad nueva (v1.1.0): client y project aceptan guiones.
+# Funcionalidad nueva (Unreleased): client y project aceptan guiones.
 
 mock_provider "aws" {
   alias = "project"
