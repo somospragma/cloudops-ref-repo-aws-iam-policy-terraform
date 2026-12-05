@@ -12,7 +12,7 @@ mock_provider "aws" {
 
 variables {
   client      = "pragma"
-  project     = "challenge-gen"
+  project     = "my-project"
   environment = "dev"
 
   iam_policy_config = {
@@ -40,7 +40,7 @@ run "hyphen_in_project" {
   }
 
   assert {
-    condition     = aws_iam_policy.this["waf-deploy"].name == "pragma-challenge-gen-dev-policy-waf-wafcore-deploy"
+    condition     = aws_iam_policy.this["waf-deploy"].name == "pragma-my-project-dev-policy-waf-wafcore-deploy"
     error_message = "El guion en project debe conservarse en el nombre"
   }
 }
@@ -103,7 +103,7 @@ run "trailing_hyphen_rejected_project" {
   }
 
   variables {
-    project = "challenge-"
+    project = "my-project-"
   }
 
   expect_failures = [var.project]
@@ -145,8 +145,110 @@ run "uppercase_rejected_project" {
   }
 
   variables {
-    project = "Challenge-gen"
+    project = "My-project"
   }
 
   expect_failures = [var.project]
+}
+
+run "too_long_11_chars_with_hyphen_rejected_client" {
+  command = plan
+
+  providers = {
+    aws.project = aws.project
+  }
+
+  variables {
+    client = "my-client-1"
+  }
+
+  expect_failures = [var.client]
+}
+
+run "too_long_16_chars_with_hyphens_rejected_project" {
+  command = plan
+
+  providers = {
+    aws.project = aws.project
+  }
+
+  variables {
+    project = "my-project-name1"
+  }
+
+  expect_failures = [var.project]
+}
+
+run "trailing_hyphen_rejected_client" {
+  command = plan
+
+  providers = {
+    aws.project = aws.project
+  }
+
+  variables {
+    client = "pragma-"
+  }
+
+  expect_failures = [var.client]
+}
+
+run "leading_hyphen_rejected_project" {
+  command = plan
+
+  providers = {
+    aws.project = aws.project
+  }
+
+  variables {
+    project = "-myproject"
+  }
+
+  expect_failures = [var.project]
+}
+
+run "underscore_rejected_client" {
+  command = plan
+
+  providers = {
+    aws.project = aws.project
+  }
+
+  variables {
+    client = "my_client"
+  }
+
+  expect_failures = [var.client]
+}
+
+run "dot_rejected_project" {
+  command = plan
+
+  providers = {
+    aws.project = aws.project
+  }
+
+  variables {
+    project = "my.project"
+  }
+
+  expect_failures = [var.project]
+}
+
+run "double_hyphen_accepted_client" {
+  command = plan
+
+  providers = {
+    aws.project = aws.project
+  }
+
+  variables {
+    client  = "a--b"
+    project = "sopp"
+  }
+
+  assert {
+    condition     = aws_iam_policy.this["waf-deploy"].name == "a--b-sopp-dev-policy-waf-wafcore-deploy"
+    error_message = "El guion interno doble es válido y debe conservarse en el nombre"
+  }
 }
